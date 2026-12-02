@@ -89,6 +89,7 @@ export const pecasAPI = {
   buscar: (id) => api.get(`/pecas/${id}`),
   criar: (dados) => api.post('/pecas', dados),
   atualizar: (id, dados) => api.put(`/pecas/${id}`, dados),
+  reordenar: (pecasIds) => api.put('/pecas/reordenar', { pecasIds }),
   deletar: (id) => api.delete(`/pecas/${id}`),
 
   // Fotos e ordenação/capa

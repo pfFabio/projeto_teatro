@@ -37,6 +37,16 @@ async function criarPeca(req, res, next) {
   }
 }
 
+// PUT /api/pecas/reordenar — Reordenar obras no catálogo (admin only)
+async function reordenarPecas(req, res, next) {
+  try {
+    const resultado = await PecaService.reordenar(req.body.pecasIds);
+    res.json(resultado);
+  } catch (erro) {
+    next(erro);
+  }
+}
+
 // PUT /api/pecas/:id — Atualizar peça (admin only)
 async function atualizarPeca(req, res, next) {
   try {
@@ -109,6 +119,7 @@ module.exports = {
   buscarPeca,
   criarPeca,
   atualizarPeca,
+  reordenarPecas,
   deletarPeca,
   alocarColaborador,
   removerColaborador,

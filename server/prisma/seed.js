@@ -337,6 +337,7 @@ async function main() {
       dataEstreia: '2026-09-01',
       status: 'EM_CARTAZ',
       linkIngresso: 'https://sympla.com.br/theatrum-mundi-da-janela-o-mar',
+      ordem: 0,
     },
     {
       titulo: 'YARA',
@@ -347,6 +348,7 @@ async function main() {
       dataEstreia: '2024-04-12',
       status: 'EM_REPERTORIO',
       linkIngresso: null,
+      ordem: 1,
     },
     {
       titulo: 'Romeu e Julieta',
@@ -357,26 +359,7 @@ async function main() {
       dataEstreia: '2017-08-10',
       status: 'EM_REPERTORIO',
       linkIngresso: null,
-    },
-    {
-      titulo: 'Os Contadores',
-      resumo: 'Espetáculo marco na história do Theatrum Mundi. Criação voltada ao público infantojuvenil sobre o ciclo da vida e da morte por meio de fábulas universais. Acumulou mais de 20 premiações nacionais, incluindo o Prêmio Zilka Salaberry de Teatro Infantil e FENATA.',
-      endereco: 'Teatro Municipal de Niterói — Rua Quinze de Novembro, 35 — Centro, Niterói, RJ',
-      latitude: -22.8953,
-      longitude: -43.1235,
-      dataEstreia: '2012-05-15',
-      status: 'ENCERRADA',
-      linkIngresso: null,
-    },
-    {
-      titulo: 'Quarto do Joca',
-      resumo: 'Próxima criação autoral da Theatrum Mundi. Uma imersão lúdica e sensorial no universo das descobertas, medos e fascínios da infância, combinando dramaturgia de objetos, luz expressiva e interação performática.',
-      endereco: 'Espaço Theatrum — Itaipuaçú, Maricá, RJ',
-      latitude: -22.9288,
-      longitude: -42.8193,
-      dataEstreia: '2027-03-20',
-      status: 'PROJETO_FUTURO',
-      linkIngresso: null,
+      ordem: 2,
     },
     {
       titulo: 'Francisco, do tempo em que se nascia bufão',
@@ -387,6 +370,29 @@ async function main() {
       dataEstreia: '2014-10-15',
       status: 'EM_REPERTORIO',
       linkIngresso: null,
+      ordem: 3,
+    },
+    {
+      titulo: 'Os Contadores',
+      resumo: 'Espetáculo marco na história do Theatrum Mundi. Criação voltada ao público infantojuvenil sobre o ciclo da vida e da morte por meio de fábulas universais. Acumulou mais de 20 premiações nacionais, incluindo o Prêmio Zilka Salaberry de Teatro Infantil e FENATA.',
+      endereco: 'Teatro Municipal de Niterói — Rua Quinze de Novembro, 35 — Centro, Niterói, RJ',
+      latitude: -22.8953,
+      longitude: -43.1235,
+      dataEstreia: '2012-05-15',
+      status: 'ENCERRADA',
+      linkIngresso: null,
+      ordem: 4,
+    },
+    {
+      titulo: 'Quarto do Joca',
+      resumo: 'Próxima criação autoral da Theatrum Mundi. Uma imersão lúdica e sensorial no universo das descobertas, medos e fascínios da infância, combinando dramaturgia de objetos, luz expressiva e interação performática.',
+      endereco: 'Espaço Theatrum — Itaipuaçú, Maricá, RJ',
+      latitude: -22.9288,
+      longitude: -42.8193,
+      dataEstreia: '2027-03-20',
+      status: 'PROJETO_FUTURO',
+      linkIngresso: null,
+      ordem: 5,
     },
   ];
 
@@ -403,12 +409,24 @@ async function main() {
     if (!existente) {
       existente = await prisma.peca.create({ data: pecaData });
     } else {
+      const { ordem, ...dadosSemOrdem } = pecaData;
       existente = await prisma.peca.update({
         where: { id: existente.id },
-        data: pecaData,
+        data: dadosSemOrdem,
       });
     }
     pecasCriadas.push(existente);
+  }
+
+  // Se todas as peças ainda estiverem com ordem 0 (primeira migração), aplica a ordem padrão
+  const todasComOrdemZero = pecasCriadas.length > 1 && pecasCriadas.every((p) => (p.ordem ?? 0) === 0);
+  if (todasComOrdemZero) {
+    for (let idx = 0; idx < pecasCriadas.length; idx++) {
+      await prisma.peca.update({
+        where: { id: pecasCriadas[idx].id },
+        data: { ordem: pecasOficiais[idx].ordem },
+      });
+    }
   }
   console.log(`✅ ${pecasCriadas.length} peças oficiais salvas com status e links`);
 

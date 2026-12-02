@@ -13,6 +13,7 @@ const {
   buscarPeca,
   criarPeca,
   atualizarPeca,
+  reordenarPecas,
   deletarPeca,
   alocarColaborador,
   removerColaborador,
@@ -37,6 +38,7 @@ router.get('/:id', validateId('id'), buscarPeca);
 
 // --- Rotas protegidas (admin) ---
 router.post('/', autenticar, apenasAdmin, criarPeca);
+router.put('/reordenar', autenticar, apenasAdmin, reordenarPecas);
 router.put('/:id', autenticar, apenasAdmin, validateId('id'), atualizarPeca);
 router.delete('/:id', autenticar, apenasAdmin, validateId('id'), deletarPeca);
 

@@ -7,6 +7,7 @@ const {
   validarCriacaoLocal,
   validarAlocacao,
   validarReordenacaoFotos,
+  validarReordenacaoPecas,
 } = require('../../validators/pecaValidator');
 
 describe('validarCriacaoPeca', () => {
@@ -175,5 +176,30 @@ describe('validarReordenacaoFotos', () => {
   test('deve rejeitar undefined', () => {
     const resultado = validarReordenacaoFotos(undefined);
     expect(resultado.valido).toBe(false);
+  });
+});
+
+describe('validarReordenacaoPecas', () => {
+  test('deve aceitar array de IDs válido sem duplicatas', () => {
+    const resultado = validarReordenacaoPecas([3, 1, 2]);
+    expect(resultado.valido).toBe(true);
+  });
+
+  test('deve rejeitar array vazio ou não-array', () => {
+    expect(validarReordenacaoPecas([]).valido).toBe(false);
+    expect(validarReordenacaoPecas('1,2').valido).toBe(false);
+    expect(validarReordenacaoPecas(null).valido).toBe(false);
+  });
+
+  test('deve rejeitar IDs inválidos ou negativos', () => {
+    expect(validarReordenacaoPecas([1, 0, 2]).valido).toBe(false);
+    expect(validarReordenacaoPecas([1, -2]).valido).toBe(false);
+    expect(validarReordenacaoPecas([1, 'abc']).valido).toBe(false);
+  });
+
+  test('deve rejeitar IDs duplicados', () => {
+    const resultado = validarReordenacaoPecas([1, 2, 1]);
+    expect(resultado.valido).toBe(false);
+    expect(resultado.mensagem).toContain('duplicados');
   });
 });

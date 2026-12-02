@@ -137,10 +137,34 @@ function validarReordenacaoFotos(fotosIds) {
   return { valido: true };
 }
 
+/**
+ * Valida array de IDs de peças para reordenação.
+ * @param {*} pecasIds
+ * @returns {{ valido: boolean, mensagem?: string }}
+ */
+function validarReordenacaoPecas(pecasIds) {
+  if (!Array.isArray(pecasIds) || pecasIds.length === 0) {
+    return { valido: false, mensagem: 'pecasIds deve ser um array não vazio com os IDs das obras' };
+  }
+
+  const ids = pecasIds.map(id => Number(id));
+  const contemValoresValidos = ids.every(id => Number.isInteger(id) && id > 0);
+  if (!contemValoresValidos) {
+    return { valido: false, mensagem: 'Todos os IDs em pecasIds devem ser números inteiros válidos' };
+  }
+
+  if (new Set(ids).size !== ids.length) {
+    return { valido: false, mensagem: 'pecasIds não pode conter IDs duplicados' };
+  }
+
+  return { valido: true };
+}
+
 module.exports = {
   validarCriacaoPeca,
   validarAtualizacaoPeca,
   validarCriacaoLocal,
   validarAlocacao,
   validarReordenacaoFotos,
+  validarReordenacaoPecas,
 };

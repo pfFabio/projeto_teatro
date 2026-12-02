@@ -91,6 +91,7 @@ model Peca {
   dataEstreia  String?  // Formato: "YYYY-MM-DD"
   status       String   @default("PROGRAMADA") // EM_CARTAZ | ENCERRADA | PROGRAMADA | EM_REPERTORIO | PROJETO_FUTURO
   linkIngresso String?  // Link externo para compra de ingresso (Sympla, Fever, etc.)
+  ordem        Int      @default(0) // Ordem customizável de exibição na página de Obras e Home
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @default(now()) @updatedAt
 

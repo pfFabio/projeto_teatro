@@ -20,6 +20,24 @@ export default function AbaPecas({ pecas, onRecarregar, modalPeca, setModalPeca 
 
   // Modal de Confirmação de Exclusão
   const [confirmacaoExcluir, setConfirmacaoExcluir] = useState({ aberto: false, pecaId: null });
+  const [reordenando, setReordenando] = useState(false);
+
+  async function handleMoverOrdem(idx, direcao) {
+    const novoIdx = idx + direcao;
+    if (novoIdx < 0 || novoIdx >= pecas.length || reordenando) return;
+    const novaLista = [...pecas];
+    const [movida] = novaLista.splice(idx, 1);
+    novaLista.splice(novoIdx, 0, movida);
+    try {
+      setReordenando(true);
+      await pecasAPI.reordenar(novaLista.map((p) => p.id));
+      onRecarregar();
+    } catch (err) {
+      alert(err.response?.data?.mensagem || 'Erro ao reordenar obras');
+    } finally {
+      setReordenando(false);
+    }
+  }
 
   function abrirNova() {
     setModalPeca({ aberto: true, peca: null });
@@ -75,7 +93,7 @@ export default function AbaPecas({ pecas, onRecarregar, modalPeca, setModalPeca 
             </tr>
           </thead>
           <tbody>
-            {pecas.map(peca => {
+            {pecas.map((peca, idx) => {
               const tag = getTag(peca.status);
               const fotoCapa = getMediaUrl(peca.fotos?.[0]?.url);
               const totalLocais = peca.locais?.length || 0;
@@ -119,7 +137,7 @@ export default function AbaPecas({ pecas, onRecarregar, modalPeca, setModalPeca 
                       <div>
                         <div style={{ fontWeight: 600 }}>{peca.titulo}</div>
                         <div style={{ fontSize: 'var(--texto-xs)', color: 'var(--cor-texto-terciario)' }}>
-                          ID #{peca.id}
+                          Ordem #{idx + 1} · ID #{peca.id}
                         </div>
                       </div>
                     </div>
@@ -150,6 +168,24 @@ export default function AbaPecas({ pecas, onRecarregar, modalPeca, setModalPeca 
                   <td>{peca._count?.colaboradores || 0} pessoas</td>
                   <td>
                     <div className="admin-acoes">
+                      <button
+                        className="admin-acao-btn"
+                        onClick={() => handleMoverOrdem(idx, -1)}
+                        disabled={idx === 0 || reordenando}
+                        title="Mover obra para cima"
+                        aria-label={`Mover ${peca.titulo} para cima`}
+                      >
+                        ↑
+                      </button>
+                      <button
+                        className="admin-acao-btn"
+                        onClick={() => handleMoverOrdem(idx, 1)}
+                        disabled={idx === pecas.length - 1 || reordenando}
+                        title="Mover obra para baixo"
+                        aria-label={`Mover ${peca.titulo} para baixo`}
+                      >
+                        ↓
+                      </button>
                       <button
                         className="admin-acao-btn"
                         onClick={() => abrirGerenciadorLocais(peca)}

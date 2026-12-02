@@ -6,7 +6,7 @@
 const prisma = require('../lib/prisma');
 const AppError = require('../errors/AppError');
 const FileService = require('./fileService');
-const { validarCriacaoPeca, validarAtualizacaoPeca, validarAlocacao } = require('../validators/pecaValidator');
+const { validarCriacaoPeca, validarAtualizacaoPeca, validarAlocacao, validarReordenacaoPecas } = require('../validators/pecaValidator');
 
 class PecaService {
   /**
@@ -54,7 +54,7 @@ class PecaService {
           locais: { orderBy: { dataEstreia: 'asc' } },
           _count: { select: { colaboradores: true } },
         },
-        orderBy: { criadoEm: 'desc' },
+        orderBy: [{ ordem: 'asc' }, { criadoEm: 'desc' }],
         skip: (pageNum - 1) * limitNum,
         take: limitNum,
       }),
@@ -113,7 +113,18 @@ class PecaService {
       throw AppError.badRequest(validacao.mensagem);
     }
 
-    const { titulo, resumo, endereco, latitude, longitude, dataEstreia, status, linkIngresso } = dados;
+    const { titulo, resumo, endereco, latitude, longitude, dataEstreia, status, linkIngresso, ordem } = dados;
+
+    let ordemFinal = 0;
+    if (ordem !== undefined && ordem !== null && ordem !== '' && Number.isInteger(Number(ordem)) && Number(ordem) >= 0) {
+      ordemFinal = parseInt(ordem, 10);
+    } else if (typeof prisma.peca.findFirst === 'function') {
+      const ultima = await prisma.peca.findFirst({
+        orderBy: { ordem: 'desc' },
+        select: { ordem: true },
+      });
+      ordemFinal = (ultima?.ordem ?? -1) + 1;
+    }
 
     const peca = await prisma.peca.create({
       data: {
@@ -125,6 +136,7 @@ class PecaService {
         dataEstreia: dataEstreia || null,
         status: status || 'PROGRAMADA',
         linkIngresso: linkIngresso ? linkIngresso.trim() : null,
+        ordem: ordemFinal,
       },
     });
 
@@ -146,7 +158,7 @@ class PecaService {
       throw AppError.notFound(`Peça com ID ${id} não encontrada`);
     }
 
-    const { titulo, resumo, endereco, latitude, longitude, dataEstreia, status, linkIngresso } = dados;
+    const { titulo, resumo, endereco, latitude, longitude, dataEstreia, status, linkIngresso, ordem } = dados;
 
     const dadosAtualizacao = {};
     if (titulo !== undefined) dadosAtualizacao.titulo = titulo.trim();
@@ -161,6 +173,9 @@ class PecaService {
     if (dataEstreia !== undefined) dadosAtualizacao.dataEstreia = dataEstreia || null;
     if (status !== undefined) dadosAtualizacao.status = status;
     if (linkIngresso !== undefined) dadosAtualizacao.linkIngresso = linkIngresso ? linkIngresso.trim() : null;
+    if (ordem !== undefined && ordem !== null && ordem !== '' && Number.isInteger(Number(ordem)) && Number(ordem) >= 0) {
+      dadosAtualizacao.ordem = parseInt(ordem, 10);
+    }
 
     const pecaAtualizada = await prisma.peca.update({
       where: { id },
@@ -173,6 +188,41 @@ class PecaService {
     });
 
     return pecaAtualizada;
+  }
+
+  /**
+   * Reordena as obras de acordo com a lista de IDs informada
+   */
+  static async reordenar(pecasIds) {
+    const validacao = validarReordenacaoPecas(pecasIds);
+    if (!validacao.valido) {
+      throw AppError.badRequest(validacao.mensagem);
+    }
+
+    const ids = pecasIds.map((id) => parseInt(id, 10));
+
+    await prisma.$transaction(
+      ids.map((id, idx) =>
+        prisma.peca.update({
+          where: { id },
+          data: { ordem: idx },
+        })
+      )
+    );
+
+    const pecas = await prisma.peca.findMany({
+      include: {
+        fotos: { orderBy: { ordem: 'asc' }, take: 1 },
+        locais: { orderBy: { dataEstreia: 'asc' } },
+        _count: { select: { colaboradores: true } },
+      },
+      orderBy: [{ ordem: 'asc' }, { criadoEm: 'desc' }],
+    });
+
+    return {
+      mensagem: 'Ordem das obras atualizada com sucesso',
+      pecas,
+    };
   }
 
   /**
