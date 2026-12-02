@@ -4,9 +4,20 @@
 // =============================================================================
 
 const request = require('supertest');
+
+jest.mock('../../lib/prisma', () => ({
+  $queryRaw: jest.fn(),
+}));
+
+const prisma = require('../../lib/prisma');
 const app = require('../../app');
 
 describe('GET /api/saude', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    prisma.$queryRaw.mockResolvedValue([{ 1: 1 }]);
+  });
+
   test('deve retornar status 200, mensagem ok e banco conectado', async () => {
     const resposta = await request(app).get('/api/saude');
 
@@ -15,6 +26,15 @@ describe('GET /api/saude', () => {
     expect(resposta.body).toHaveProperty('banco', 'conectado');
     expect(resposta.body).toHaveProperty('mensagem');
     expect(resposta.body.mensagem).toContain('Theatrum');
+  });
+
+  test('deve retornar status 503 quando o banco estiver desconectado', async () => {
+    prisma.$queryRaw.mockRejectedValueOnce(new Error('Conexão recusada'));
+    const resposta = await request(app).get('/api/saude');
+
+    expect(resposta.status).toBe(503);
+    expect(resposta.body).toHaveProperty('status', 'degradado');
+    expect(resposta.body).toHaveProperty('banco', 'desconectado');
   });
 
   test('deve retornar content-type JSON', async () => {
