@@ -2,7 +2,7 @@
 // Testes de Componente — Carousel (Slideshow Cinematográfico)
 // =============================================================================
 
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { describe, it, expect, vi } from 'vitest';
 import Carrossel from '../../components/common/Carousel';
@@ -127,5 +127,35 @@ describe('Componente Carrossel', () => {
 
     expect(screen.queryByRole('button', { name: /slide anterior/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /próximo slide/i })).not.toBeInTheDocument();
+  });
+
+  it('deve navegar entre slides ao arrastar para os lados (swipe touch)', () => {
+    const itens = [
+      { id: 1, titulo: 'Peça 1', resumo: 'Resumo 1', status: 'EM_CARTAZ', fotos: [] },
+      { id: 2, titulo: 'Peça 2', resumo: 'Resumo 2', status: 'EM_REPERTORIO', fotos: [] },
+    ];
+
+    const { container } = render(
+      <BrowserRouter>
+        <Carrossel itens={itens} autoPlay={false} />
+      </BrowserRouter>
+    );
+
+    const carrossel = container.querySelector('.carrossel');
+    const track = container.querySelector('.carrossel-track');
+
+    // Arraste para esquerda (avança para o slide 2)
+    fireEvent.touchStart(carrossel, { touches: [{ clientX: 250, clientY: 100 }] });
+    fireEvent.touchMove(carrossel, { touches: [{ clientX: 150, clientY: 105 }] });
+    fireEvent.touchEnd(carrossel);
+
+    expect(track.style.transform).toBe('translateX(-100%)');
+
+    // Arraste para direita (volta para o slide 1)
+    fireEvent.touchStart(carrossel, { touches: [{ clientX: 120, clientY: 100 }] });
+    fireEvent.touchMove(carrossel, { touches: [{ clientX: 220, clientY: 102 }] });
+    fireEvent.touchEnd(carrossel);
+
+    expect(track.style.transform).toBe('translateX(-0%)');
   });
 });

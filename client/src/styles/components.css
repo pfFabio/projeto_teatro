@@ -249,6 +249,7 @@
   border: 1px solid rgba(13, 189, 173, 0.25);
   box-shadow: 0 16px 40px rgba(0, 112, 115, 0.12), 0 4px 16px rgba(0, 0, 0, 0.04);
   background: #0f1c1b;
+  touch-action: pan-y;
 }
 
 .carrossel-track {
@@ -444,12 +445,16 @@
   border-radius: var(--raio-completo);
 }
 
+.carrossel-swipe-hint {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .carrossel {
     height: 440px;
   }
   .carrossel-conteudo-hero {
-    padding: var(--espaco-6) var(--espaco-5);
+    padding: var(--espaco-5) var(--espaco-4);
   }
   .carrossel-titulo {
     font-size: 1.75rem;
@@ -457,10 +462,54 @@
   .carrossel-resumo {
     font-size: var(--texto-sm);
   }
+  .carrossel-acoes .btn {
+    padding: 10px 16px;
+    font-size: var(--texto-sm);
+  }
+  .carrossel-nav-btn {
+    display: none;
+  }
   .carrossel-controles {
-    bottom: var(--espaco-4);
-    right: 50%;
-    transform: translateX(50%);
+    top: 12px;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    background: rgba(15, 28, 27, 0.28);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+    padding: 4px 10px;
+    gap: 0;
+  }
+  .carrossel-indicadores {
+    gap: 5px;
+  }
+  .carrossel-indicador {
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.38);
+  }
+  .carrossel-indicador.ativo {
+    width: 16px;
+    background: rgba(255, 255, 255, 0.85);
+  }
+  .carrossel-swipe-hint {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 3px 8px;
+    border-radius: var(--raio-completo);
+    background: rgba(15, 28, 27, 0.25);
+    backdrop-filter: blur(4px);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    pointer-events: none;
+    z-index: 6;
   }
 }
 

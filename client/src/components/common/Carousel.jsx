@@ -3,7 +3,7 @@
 // Fluxo do cliente: Home -> Página da Obra (/obras/:id) -> Agenda (/agenda)
 // =============================================================================
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { getMediaUrl } from '../../services/api';
 import { getTag } from '../../constants/statusPeca';
@@ -12,6 +12,11 @@ import defaultCover from '../../assets/theatre-placeholder.jpg';
 export default function Carrossel({ itens = [], autoPlay = true, intervalo = 6000 }) {
   const [indiceAtual, setIndiceAtual] = useState(0);
   const [pausado, setPausado] = useState(false);
+  const [offsetArraste, setOffsetArraste] = useState(0);
+
+  const touchStartX = useRef(null);
+  const touchStartY = useRef(null);
+  const arrastandoHorizontal = useRef(false);
 
   // Função para avançar slide
   const proximoSlide = useCallback(() => {
@@ -31,6 +36,45 @@ export default function Carrossel({ itens = [], autoPlay = true, intervalo = 600
     return () => clearInterval(timer);
   }, [autoPlay, pausado, itens.length, intervalo, proximoSlide]);
 
+  function handleTouchStart(e) {
+    if (itens.length <= 1 || !e.touches?.[0]) return;
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+    arrastandoHorizontal.current = false;
+    setPausado(true);
+  }
+
+  function handleTouchMove(e) {
+    if (touchStartX.current === null || !e.touches?.[0]) return;
+    const dx = e.touches[0].clientX - touchStartX.current;
+    const dy = e.touches[0].clientY - touchStartY.current;
+
+    if (!arrastandoHorizontal.current) {
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+        arrastandoHorizontal.current = true;
+      } else {
+        return;
+      }
+    }
+
+    setOffsetArraste(dx);
+  }
+
+  function handleTouchEnd() {
+    if (arrastandoHorizontal.current) {
+      if (offsetArraste <= -45) {
+        proximoSlide();
+      } else if (offsetArraste >= 45) {
+        slideAnterior();
+      }
+    }
+    touchStartX.current = null;
+    touchStartY.current = null;
+    arrastandoHorizontal.current = false;
+    setOffsetArraste(0);
+    setPausado(false);
+  }
+
   if (itens.length === 0) {
     return (
       <div className="carrossel">
@@ -46,10 +90,20 @@ export default function Carrossel({ itens = [], autoPlay = true, intervalo = 600
       className="carrossel carrossel-imersivo"
       onMouseEnter={() => setPausado(true)}
       onMouseLeave={() => setPausado(false)}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchEnd}
     >
       <div
         className="carrossel-track"
-        style={{ transform: `translateX(-${indiceAtual * 100}%)` }}
+        style={{
+          transform:
+            offsetArraste !== 0
+              ? `translateX(calc(-${indiceAtual * 100}% + ${offsetArraste}px))`
+              : `translateX(-${indiceAtual * 100}%)`,
+          transition: offsetArraste !== 0 ? 'none' : undefined,
+        }}
       >
         {itens.map((item, i) => {
           const fotoUrl = item.fotos?.[0]?.url ? getMediaUrl(item.fotos[0].url) : null;
@@ -116,6 +170,13 @@ export default function Carrossel({ itens = [], autoPlay = true, intervalo = 600
           );
         })}
       </div>
+
+      {/* Dica discreta de arraste no mobile */}
+      {itens.length > 1 && (
+        <div className="carrossel-swipe-hint" aria-hidden="true">
+          <span>‹ arraste ›</span>
+        </div>
+      )}
 
       {/* Controles de Navegação */}
       {itens.length > 1 && (
