@@ -149,28 +149,28 @@ export const PECAS_OFICIAIS = [
     ],
     _count: { colaboradores: 6 },
   },
+];
+
+export const PROPAGANDAS_OFICIAIS = [
   {
-    id: 7,
+    id: 1,
     titulo: 'Oficinas — Por uma Teatralidade Física',
-    resumo:
-      'Ações formativas e laboratórios de pesquisa cênica conduzidos pelo Theatrum Mundi, incluindo as oficinas "Por uma Teatralidade Física" e a série "Encontros com o Theatrum", articulando treinamento do ator, dramaturgia do corpo, Rasaboxes e princípios do Natyasastra.',
-    status: 'EM_REPERTORIO',
-    dataEstreia: '2019-06-10',
-    endereco: 'Centro de Artes Calouste Gulbenkian — Rua Benedito Hipólito, 125 — Centro, Rio de Janeiro, RJ',
-    latitude: -22.9099,
-    longitude: -43.1964,
-    linkIngresso: null,
+    descricao:
+      'Ações formativas e laboratórios de pesquisa cênica conduzidos pelo Theatrum Mundi, incluindo as oficinas "Por uma Teatralidade Física" e a série "Encontros com o Theatrum", articulando treinamento do ator, dramaturgia do corpo, Rasaboxes e princípios do Natyasastra. Realizadas no Centro de Artes Calouste Gulbenkian, Escola Paulo Freire e centros culturais.',
+    link: '#ideias',
+    textoBotao: 'Quero Participar / Propor Oficina',
+    ativo: true,
+    ordem: 0,
     fotos: [
-      { id: 501, url: '/uploads/obra_oficinas_01.jpg', descricao: 'Oficinas Theatrum Mundi — Treinamento Físico do Ator (Capa)', ordem: 0 },
-      { id: 502, url: '/uploads/obra_oficinas_02.jpg', descricao: 'Por uma Teatralidade Física — Laboratório Corporal', ordem: 1 },
-      { id: 503, url: '/uploads/obra_oficinas_03.jpg', descricao: 'Pesquisa Cênica — Princípios do Natyasastra e Rasaboxes', ordem: 2 },
-      { id: 504, url: '/uploads/obra_oficinas_04.jpg', descricao: 'Encontros com o Theatrum — Prática Coletiva', ordem: 3 },
-      { id: 505, url: '/uploads/obra_oficinas_05.jpg', descricao: 'Dramaturgia do Corpo — Exercícios de Presença', ordem: 4 },
-      { id: 506, url: '/uploads/obra_oficinas_06.jpg', descricao: 'Ações Formativas — Vivência em Grupo', ordem: 5 },
-      { id: 507, url: '/uploads/obra_oficinas_07.jpg', descricao: 'Oficinas de Formação — Investigação Espacial', ordem: 6 },
-      { id: 508, url: '/uploads/obra_oficinas_08.jpg', descricao: 'Núcleo de Pesquisa Theatrum — Registro de Oficina', ordem: 7 },
+      { id: 501, url: '/uploads/obra_oficinas_01.jpg', ordem: 0 },
+      { id: 502, url: '/uploads/obra_oficinas_02.jpg', ordem: 1 },
+      { id: 503, url: '/uploads/obra_oficinas_03.jpg', ordem: 2 },
+      { id: 504, url: '/uploads/obra_oficinas_04.jpg', ordem: 3 },
+      { id: 505, url: '/uploads/obra_oficinas_05.jpg', ordem: 4 },
+      { id: 506, url: '/uploads/obra_oficinas_06.jpg', ordem: 5 },
+      { id: 507, url: '/uploads/obra_oficinas_07.jpg', ordem: 6 },
+      { id: 508, url: '/uploads/obra_oficinas_08.jpg', ordem: 7 },
     ],
-    _count: { colaboradores: 4 },
   },
 ];
 

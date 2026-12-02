@@ -10,7 +10,7 @@ import Carrossel from '../components/common/Carousel';
 import PropagandasSection from '../components/common/PropagandasSection';
 import { pecasAPI, configAPI, propagandasAPI, ideiasAPI, getMediaUrl } from '../services/api';
 import { getTag } from '../constants/statusPeca';
-import { PECAS_OFICIAIS } from '../constants/pecasOficiais';
+import { PECAS_OFICIAIS, PROPAGANDAS_OFICIAIS } from '../constants/pecasOficiais';
 import defaultCover from '../assets/theatre-placeholder.jpg';
 
 export default function HomePage() {
@@ -72,10 +72,12 @@ export default function HomePage() {
       ]);
 
       setConfig(resConfig.data || {});
-      setPropagandas(resProps.data.propagandas || []);
+      const propsCarregadas = resProps.data?.propagandas || [];
+      setPropagandas(propsCarregadas.length > 0 ? propsCarregadas : PROPAGANDAS_OFICIAIS);
     } catch (erro) {
       console.error('Erro ao carregar dados da home:', erro);
       setPecas(PECAS_OFICIAIS);
+      setPropagandas(PROPAGANDAS_OFICIAIS);
     } finally {
       setCarregando(false);
     }
@@ -246,8 +248,13 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 4. FORMULÁRIO PÚBLICO: "TEM UMA IDEIA? SUGIRA UM ESPETÁCULO OU PARCERIA" (Ata #02) */}
-      <section className="secao home-ideias-secao">
+      {/* 4. COMUNICADOS, OFICINAS & NOVIDADES DA COMPANHIA */}
+      <section className="home-propagandas-container">
+        <PropagandasSection propagandas={propagandas} config={config} />
+      </section>
+
+      {/* 5. FORMULÁRIO PÚBLICO: "TEM UMA IDEIA? SUGIRA UM ESPETÁCULO OU PARCERIA" (Ata #02) */}
+      <section id="ideias" className="secao home-ideias-secao">
         <div className="pagina-conteudo">
           <div className="home-ideias-card card">
             <div className="home-ideias-header">
@@ -362,11 +369,6 @@ export default function HomePage() {
             )}
           </div>
         </div>
-      </section>
-
-      {/* 5. COMUNICADOS & NOVIDADES DA COMPANHIA */}
-      <section className="home-propagandas-container">
-        <PropagandasSection propagandas={propagandas} config={config} />
       </section>
     </div>
   );

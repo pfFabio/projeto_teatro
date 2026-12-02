@@ -388,17 +388,12 @@ async function main() {
       status: 'EM_REPERTORIO',
       linkIngresso: null,
     },
-    {
-      titulo: 'Oficinas — Por uma Teatralidade Física',
-      resumo: 'Ações formativas e laboratórios de pesquisa cênica conduzidos pelo Theatrum Mundi, incluindo as oficinas "Por uma Teatralidade Física" e a série "Encontros com o Theatrum", articulando treinamento do ator, dramaturgia do corpo, Rasaboxes e princípios do Natyasastra.',
-      endereco: 'Centro de Artes Calouste Gulbenkian — Rua Benedito Hipólito, 125 — Centro, Rio de Janeiro, RJ',
-      latitude: -22.9099,
-      longitude: -43.1964,
-      dataEstreia: '2019-06-10',
-      status: 'EM_REPERTORIO',
-      linkIngresso: null,
-    },
   ];
+
+  // Remove registro legado de Oficinas da tabela de peças (agora exibido em Propagandas)
+  await prisma.peca.deleteMany({
+    where: { titulo: 'Oficinas — Por uma Teatralidade Física' },
+  });
 
   const pecasCriadas = [];
   for (const pecaData of pecasOficiais) {
@@ -426,7 +421,6 @@ async function main() {
   const pecaContadores = pecasCriadas.find((p) => p.titulo === 'Os Contadores');
   const pecaJoca = pecasCriadas.find((p) => p.titulo === 'Quarto do Joca');
   const pecaFrancisco = pecasCriadas.find((p) => p.titulo === 'Francisco, do tempo em que se nascia bufão');
-  const pecaOficinas = pecasCriadas.find((p) => p.titulo === 'Oficinas — Por uma Teatralidade Física');
 
   const pecasComFotos = [
     {
@@ -492,19 +486,6 @@ async function main() {
         { url: '/uploads/obra_francisco_08.jpg', descricao: 'Francisco — Circuito SESC (Foto: Dupla Exposição)', tipo: 'IMAGEM', ordem: 7 },
       ],
     },
-    {
-      peca: pecaOficinas,
-      fotos: [
-        { url: '/uploads/obra_oficinas_01.jpg', descricao: 'Oficinas Theatrum Mundi — Treinamento Físico do Ator (Capa)', tipo: 'IMAGEM', ordem: 0 },
-        { url: '/uploads/obra_oficinas_02.jpg', descricao: 'Por uma Teatralidade Física — Laboratório Corporal', tipo: 'IMAGEM', ordem: 1 },
-        { url: '/uploads/obra_oficinas_03.jpg', descricao: 'Pesquisa Cênica — Princípios do Natyasastra e Rasaboxes', tipo: 'IMAGEM', ordem: 2 },
-        { url: '/uploads/obra_oficinas_04.jpg', descricao: 'Encontros com o Theatrum — Prática Coletiva', tipo: 'IMAGEM', ordem: 3 },
-        { url: '/uploads/obra_oficinas_05.jpg', descricao: 'Dramaturgia do Corpo — Exercícios de Presença', tipo: 'IMAGEM', ordem: 4 },
-        { url: '/uploads/obra_oficinas_06.jpg', descricao: 'Ações Formativas — Vivência em Grupo', tipo: 'IMAGEM', ordem: 5 },
-        { url: '/uploads/obra_oficinas_07.jpg', descricao: 'Oficinas de Formação — Investigação Espacial', tipo: 'IMAGEM', ordem: 6 },
-        { url: '/uploads/obra_oficinas_08.jpg', descricao: 'Núcleo de Pesquisa Theatrum — Registro de Oficina', tipo: 'IMAGEM', ordem: 7 },
-      ],
-    },
   ];
 
   // Limpa fotos de todas as peças para garantir integridade
@@ -526,7 +507,7 @@ async function main() {
       });
     }
   }
-  console.log(`✅ Acervo fotográfico oficial vinculado a 6 obras no PostgreSQL`);
+  console.log(`✅ Acervo fotográfico oficial vinculado a 5 obras no PostgreSQL`);
 
   // =========================================================================
   // 6. Downloads Técnicos (Press Kit) para "Da Janela, o Mar"
@@ -696,15 +677,54 @@ async function main() {
     });
   }
 
-  if (pecaOficinas) {
-    await prisma.pecaColaborador.deleteMany({ where: { pecaId: pecaOficinas.id } });
-    await prisma.pecaColaborador.create({
-      data: { pecaId: pecaOficinas.id, colaboradorId: colabsCriados[0].id, funcaoNaPeca: 'Ministrante e Pesquisador Cênico' },
+  // =========================================================================
+  // 8.0. Propaganda Oficial de Oficinas (Exibida na Home acima do formulário)
+  // =========================================================================
+  const dadosPropagandaOficinas = {
+    titulo: 'Oficinas — Por uma Teatralidade Física',
+    descricao:
+      'Ações formativas e laboratórios de pesquisa cênica conduzidos pelo Theatrum Mundi, incluindo as oficinas "Por uma Teatralidade Física" e a série "Encontros com o Theatrum", articulando treinamento do ator, dramaturgia do corpo, Rasaboxes e princípios do Natyasastra. Realizadas no Centro de Artes Calouste Gulbenkian, Escola Paulo Freire e centros culturais.',
+    link: '#ideias',
+    textoBotao: 'Quero Participar / Propor Oficina',
+    ativo: true,
+    ordem: 0,
+  };
+
+  let propOficinas = await prisma.propaganda.findFirst({
+    where: { titulo: dadosPropagandaOficinas.titulo },
+  });
+  if (propOficinas) {
+    propOficinas = await prisma.propaganda.update({
+      where: { id: propOficinas.id },
+      data: dadosPropagandaOficinas,
     });
-    await prisma.pecaColaborador.create({
-      data: { pecaId: pecaOficinas.id, colaboradorId: colabsCriados[1].id, funcaoNaPeca: 'Preparador Corporal e Assistente' },
+  } else {
+    propOficinas = await prisma.propaganda.create({
+      data: dadosPropagandaOficinas,
     });
   }
+
+  await prisma.fotoPropaganda.deleteMany({ where: { propagandaId: propOficinas.id } });
+  const fotosPropagandaOficinas = [
+    '/uploads/obra_oficinas_01.jpg',
+    '/uploads/obra_oficinas_02.jpg',
+    '/uploads/obra_oficinas_03.jpg',
+    '/uploads/obra_oficinas_04.jpg',
+    '/uploads/obra_oficinas_05.jpg',
+    '/uploads/obra_oficinas_06.jpg',
+    '/uploads/obra_oficinas_07.jpg',
+    '/uploads/obra_oficinas_08.jpg',
+  ];
+  for (let i = 0; i < fotosPropagandaOficinas.length; i++) {
+    await prisma.fotoPropaganda.create({
+      data: {
+        propagandaId: propOficinas.id,
+        url: fotosPropagandaOficinas[i],
+        ordem: i,
+      },
+    });
+  }
+  console.log(`✅ Propaganda oficial "Oficinas — Por uma Teatralidade Física" vinculada com 8 fotos`);
 
   // =========================================================================
   // 8.1. Persistência de Arquivos no PostgreSQL (tabela 'arquivos')
