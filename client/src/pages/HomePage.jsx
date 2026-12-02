@@ -110,7 +110,7 @@ export default function HomePage() {
     }
   }
 
-  const pecasDestaque = pecas.slice(0, 6);
+  const pecasDestaque = pecas.filter((p) => p.status !== 'PROJETO_FUTURO').slice(0, 6);
   const projetosFuturos = pecas.filter((p) => p.status === 'PROJETO_FUTURO');
 
   if (carregando) {

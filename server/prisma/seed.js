@@ -378,6 +378,26 @@ async function main() {
       status: 'PROJETO_FUTURO',
       linkIngresso: null,
     },
+    {
+      titulo: 'Francisco, do tempo em que se nascia bufão',
+      resumo: 'Investigação do universo medieval e da tradição do teatro mambembe para refletir sobre espiritualidade, humanidade e marginalidade a partir de laboratórios cênicos corporais. Com temporadas no Rio de Janeiro, Teatro da UFF e circulação pelo Circuito SESC em múltiplos estados.',
+      endereco: 'Centro de Artes da UFF / Circuito SESC — Niterói e Rio de Janeiro, RJ',
+      latitude: -22.9056,
+      longitude: -43.1189,
+      dataEstreia: '2014-10-15',
+      status: 'EM_REPERTORIO',
+      linkIngresso: null,
+    },
+    {
+      titulo: 'Oficinas — Por uma Teatralidade Física',
+      resumo: 'Ações formativas e laboratórios de pesquisa cênica conduzidos pelo Theatrum Mundi, incluindo as oficinas "Por uma Teatralidade Física" e a série "Encontros com o Theatrum", articulando treinamento do ator, dramaturgia do corpo, Rasaboxes e princípios do Natyasastra.',
+      endereco: 'Centro de Artes Calouste Gulbenkian — Rua Benedito Hipólito, 125 — Centro, Rio de Janeiro, RJ',
+      latitude: -22.9099,
+      longitude: -43.1964,
+      dataEstreia: '2019-06-10',
+      status: 'EM_REPERTORIO',
+      linkIngresso: null,
+    },
   ];
 
   const pecasCriadas = [];
@@ -398,14 +418,15 @@ async function main() {
   console.log(`✅ ${pecasCriadas.length} peças oficiais salvas com status e links`);
 
   // =========================================================================
-  // 5. Fotos Oficiais de "Da Janela, o Mar" (Única produção com acervo fotográfico oficial)
-  // Demais peças usam o placeholder cênico padrão até nova sessão fotográfica
+  // 5. Fotos Oficiais de todas as obras com acervo fotográfico
   // =========================================================================
   const pecaJanela = pecasCriadas.find((p) => p.titulo === 'Da Janela, o Mar') || pecasCriadas[0];
   const pecaYara = pecasCriadas.find((p) => p.titulo === 'YARA');
   const pecaRomeu = pecasCriadas.find((p) => p.titulo === 'Romeu e Julieta');
   const pecaContadores = pecasCriadas.find((p) => p.titulo === 'Os Contadores');
   const pecaJoca = pecasCriadas.find((p) => p.titulo === 'Quarto do Joca');
+  const pecaFrancisco = pecasCriadas.find((p) => p.titulo === 'Francisco, do tempo em que se nascia bufão');
+  const pecaOficinas = pecasCriadas.find((p) => p.titulo === 'Oficinas — Por uma Teatralidade Física');
 
   const pecasComFotos = [
     {
@@ -417,6 +438,71 @@ async function main() {
         { url: '/uploads/da_janela_04.jpg', descricao: 'Da Janela, o Mar — Poesia e Luz (Renato Mangolin)', tipo: 'IMAGEM', ordem: 3 },
         { url: '/uploads/da_janela_05.jpg', descricao: 'Da Janela, o Mar — O Mar no Palco (Renato Mangolin)', tipo: 'IMAGEM', ordem: 4 },
         { url: '/uploads/da_janela_06.jpg', descricao: 'Da Janela, o Mar — Cenografia Panorâmica Widescreen', tipo: 'IMAGEM', ordem: 5 },
+      ],
+    },
+    {
+      peca: pecaYara,
+      fotos: [
+        { url: '/uploads/obra_yara_01.jpg', descricao: 'YARA — Cena de Abertura e Ancestralidade (Capa Oficial)', tipo: 'IMAGEM', ordem: 0 },
+        { url: '/uploads/obra_yara_02.jpg', descricao: 'YARA — Presença Cênica e Corpo em Movimento', tipo: 'IMAGEM', ordem: 1 },
+        { url: '/uploads/obra_yara_03.jpg', descricao: 'YARA — Diálogo entre Humanidade e Natureza', tipo: 'IMAGEM', ordem: 2 },
+        { url: '/uploads/obra_yara_04.jpg', descricao: 'YARA — Iluminação Atmosférica e Mito da Mãe D’Água', tipo: 'IMAGEM', ordem: 3 },
+        { url: '/uploads/obra_yara_05.jpg', descricao: 'YARA — Dramaturgia Física e Expressão Vocal', tipo: 'IMAGEM', ordem: 4 },
+        { url: '/uploads/obra_yara_06.jpg', descricao: 'YARA — Composição de Elenco em Palco', tipo: 'IMAGEM', ordem: 5 },
+        { url: '/uploads/obra_yara_07.jpg', descricao: 'YARA — Ritualidade e Memória Indígena', tipo: 'IMAGEM', ordem: 6 },
+        { url: '/uploads/obra_yara_08.jpg', descricao: 'YARA — Registro Oficial de Temporada', tipo: 'IMAGEM', ordem: 7 },
+      ],
+    },
+    {
+      peca: pecaRomeu,
+      fotos: [
+        { url: '/uploads/obra_romeu_01.jpg', descricao: 'Romeu e Julieta — Cena Principal (Capa Oficial)', tipo: 'IMAGEM', ordem: 0 },
+        { url: '/uploads/obra_romeu_02.jpg', descricao: 'Romeu e Julieta — Teatro Físico e Bonecos (Foto: Beatriz Carelli)', tipo: 'IMAGEM', ordem: 1 },
+        { url: '/uploads/obra_romeu_03.jpg', descricao: 'Romeu e Julieta — Encontro Cênico (Foto: Beatriz Carelli)', tipo: 'IMAGEM', ordem: 2 },
+        { url: '/uploads/obra_romeu_04.jpg', descricao: 'Romeu e Julieta — Música ao Vivo e Coro (Foto: Beatriz Carelli)', tipo: 'IMAGEM', ordem: 3 },
+        { url: '/uploads/obra_romeu_05.jpg', descricao: 'Romeu e Julieta — Dinâmica Popular (Foto: Beatriz Carelli)', tipo: 'IMAGEM', ordem: 4 },
+        { url: '/uploads/obra_romeu_06.jpg', descricao: 'Romeu e Julieta — Circulação SESC/SESI', tipo: 'IMAGEM', ordem: 5 },
+        { url: '/uploads/obra_romeu_07.jpg', descricao: 'Romeu e Julieta — Registro de Temporada no Teatro da UFF', tipo: 'IMAGEM', ordem: 6 },
+        { url: '/uploads/obra_romeu_08.jpg', descricao: 'Romeu e Julieta — Bastidores e Cena Coletiva', tipo: 'IMAGEM', ordem: 7 },
+      ],
+    },
+    {
+      peca: pecaContadores,
+      fotos: [
+        { url: '/uploads/obra_contadores_01.jpg', descricao: 'Os Contadores — Cena Oficial (Foto: Lidi Cutrim)', tipo: 'IMAGEM', ordem: 0 },
+        { url: '/uploads/obra_contadores_02.jpg', descricao: 'Os Contadores — Fábulas e Narrativa (Foto: Lidi Cutrim)', tipo: 'IMAGEM', ordem: 1 },
+        { url: '/uploads/obra_contadores_03.jpg', descricao: 'Os Contadores — O Ciclo da Vida em Cena', tipo: 'IMAGEM', ordem: 2 },
+        { url: '/uploads/obra_contadores_04.jpg', descricao: 'Os Contadores — Jogo Cênico e Infância', tipo: 'IMAGEM', ordem: 3 },
+        { url: '/uploads/obra_contadores_05.jpg', descricao: 'Os Contadores — Circulação em Festivais Nacionais', tipo: 'IMAGEM', ordem: 4 },
+        { url: '/uploads/obra_contadores_06.jpg', descricao: 'Os Contadores — Temporada Oficial (Foto: Rodrigo Ochsendorf)', tipo: 'IMAGEM', ordem: 5 },
+        { url: '/uploads/obra_contadores_07.jpg', descricao: 'Os Contadores — Expressividade e Luz (Foto: Rodrigo Ochsendorf)', tipo: 'IMAGEM', ordem: 6 },
+        { url: '/uploads/obra_contadores_08.jpg', descricao: 'Os Contadores — Espetáculo Premiado (Foto: Rodrigo Ochsendorf)', tipo: 'IMAGEM', ordem: 7 },
+      ],
+    },
+    {
+      peca: pecaFrancisco,
+      fotos: [
+        { url: '/uploads/obra_francisco_01.jpg', descricao: 'Francisco, do tempo em que se nascia bufão — Capa Oficial', tipo: 'IMAGEM', ordem: 0 },
+        { url: '/uploads/obra_francisco_02.jpg', descricao: 'Francisco — Teatro Mambembe e Bufonaria', tipo: 'IMAGEM', ordem: 1 },
+        { url: '/uploads/obra_francisco_03.jpg', descricao: 'Francisco — Laboratório Corporal e Figurino Medieval', tipo: 'IMAGEM', ordem: 2 },
+        { url: '/uploads/obra_francisco_04.jpg', descricao: 'Francisco — Espiritualidade e Humanidade em Cena', tipo: 'IMAGEM', ordem: 3 },
+        { url: '/uploads/obra_francisco_05.jpg', descricao: 'Francisco — Apresentação no Teatro da UFF (Foto: Dupla Exposição)', tipo: 'IMAGEM', ordem: 4 },
+        { url: '/uploads/obra_francisco_06.jpg', descricao: 'Francisco — Diálogo Cênico na UFF (Foto: Dupla Exposição)', tipo: 'IMAGEM', ordem: 5 },
+        { url: '/uploads/obra_francisco_07.jpg', descricao: 'Francisco — Expressão e Luz (Foto: Dupla Exposição)', tipo: 'IMAGEM', ordem: 6 },
+        { url: '/uploads/obra_francisco_08.jpg', descricao: 'Francisco — Circuito SESC (Foto: Dupla Exposição)', tipo: 'IMAGEM', ordem: 7 },
+      ],
+    },
+    {
+      peca: pecaOficinas,
+      fotos: [
+        { url: '/uploads/obra_oficinas_01.jpg', descricao: 'Oficinas Theatrum Mundi — Treinamento Físico do Ator (Capa)', tipo: 'IMAGEM', ordem: 0 },
+        { url: '/uploads/obra_oficinas_02.jpg', descricao: 'Por uma Teatralidade Física — Laboratório Corporal', tipo: 'IMAGEM', ordem: 1 },
+        { url: '/uploads/obra_oficinas_03.jpg', descricao: 'Pesquisa Cênica — Princípios do Natyasastra e Rasaboxes', tipo: 'IMAGEM', ordem: 2 },
+        { url: '/uploads/obra_oficinas_04.jpg', descricao: 'Encontros com o Theatrum — Prática Coletiva', tipo: 'IMAGEM', ordem: 3 },
+        { url: '/uploads/obra_oficinas_05.jpg', descricao: 'Dramaturgia do Corpo — Exercícios de Presença', tipo: 'IMAGEM', ordem: 4 },
+        { url: '/uploads/obra_oficinas_06.jpg', descricao: 'Ações Formativas — Vivência em Grupo', tipo: 'IMAGEM', ordem: 5 },
+        { url: '/uploads/obra_oficinas_07.jpg', descricao: 'Oficinas de Formação — Investigação Espacial', tipo: 'IMAGEM', ordem: 6 },
+        { url: '/uploads/obra_oficinas_08.jpg', descricao: 'Núcleo de Pesquisa Theatrum — Registro de Oficina', tipo: 'IMAGEM', ordem: 7 },
       ],
     },
   ];
@@ -440,7 +526,7 @@ async function main() {
       });
     }
   }
-  console.log(`✅ Fotos oficiais de "Da Janela, o Mar" vinculadas (demais obras sem fotos, utilizando placeholders cênicos)`);
+  console.log(`✅ Acervo fotográfico oficial vinculado a 6 obras no PostgreSQL`);
 
   // =========================================================================
   // 6. Downloads Técnicos (Press Kit) para "Da Janela, o Mar"
@@ -600,6 +686,26 @@ async function main() {
     });
   }
 
+  if (pecaFrancisco) {
+    await prisma.pecaColaborador.deleteMany({ where: { pecaId: pecaFrancisco.id } });
+    await prisma.pecaColaborador.create({
+      data: { pecaId: pecaFrancisco.id, colaboradorId: colabsCriados[0].id, funcaoNaPeca: 'Dramaturgia e Direção' },
+    });
+    await prisma.pecaColaborador.create({
+      data: { pecaId: pecaFrancisco.id, colaboradorId: colabsCriados[1].id, funcaoNaPeca: 'Ator Criador e Preparação Corporal' },
+    });
+  }
+
+  if (pecaOficinas) {
+    await prisma.pecaColaborador.deleteMany({ where: { pecaId: pecaOficinas.id } });
+    await prisma.pecaColaborador.create({
+      data: { pecaId: pecaOficinas.id, colaboradorId: colabsCriados[0].id, funcaoNaPeca: 'Ministrante e Pesquisador Cênico' },
+    });
+    await prisma.pecaColaborador.create({
+      data: { pecaId: pecaOficinas.id, colaboradorId: colabsCriados[1].id, funcaoNaPeca: 'Preparador Corporal e Assistente' },
+    });
+  }
+
   // =========================================================================
   // 8.1. Persistência de Arquivos no PostgreSQL (tabela 'arquivos')
   // Garante que o Render sirva os arquivos mesmo com filesystem efêmero
@@ -631,7 +737,23 @@ async function main() {
   // =========================================================================
   const memoriaService = require('../src/services/memoriaService');
   await memoriaService.listar(); // Auto-popula itens padrão da história da Cia se não existirem
-  console.log(`✅ Memória da Companhia inicializada com marco histórico 2012-2026`);
+
+  const imagensMemoriaPorTitulo = {
+    'Os Contadores': '/uploads/obra_contadores_01.jpg',
+    'Francisco, do tempo em que se nascia bufão': '/uploads/obra_francisco_01.jpg',
+    'Romeu e Julieta': '/uploads/obra_romeu_01.jpg',
+    'YARA': '/uploads/obra_yara_01.jpg',
+    'Da Janela, o Mar': '/uploads/da_janela_01.jpg',
+    'Ações Formativas e Pesquisa Cênica': '/uploads/obra_oficinas_01.jpg',
+  };
+
+  for (const [tituloMemoria, imagemUrl] of Object.entries(imagensMemoriaPorTitulo)) {
+    await prisma.memoriaItem.updateMany({
+      where: { titulo: tituloMemoria },
+      data: { imagemUrl },
+    });
+  }
+  console.log(`✅ Memória da Companhia inicializada e vinculada ao acervo fotográfico`);
 
   // Limpa eventuais comprovantes de demonstração que apontavam para PDFs públicos do press kit
   await prisma.comprovante.deleteMany({

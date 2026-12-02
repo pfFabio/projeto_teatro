@@ -1880,6 +1880,21 @@
   margin-bottom: var(--espaco-2);
 }
 
+.memoria-card-imagem-wrap {
+  width: 100%;
+  margin-bottom: var(--espaco-3);
+  border-radius: var(--raio-md, 10px);
+  overflow: hidden;
+  border: 1px solid var(--cor-borda);
+}
+
+.memoria-card-imagem {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
 .memoria-card-desc {
   font-size: var(--texto-sm);
   color: var(--cor-texto-secundario);
