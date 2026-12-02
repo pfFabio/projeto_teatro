@@ -218,39 +218,48 @@ export default function MemoriaPage() {
               </div>
 
               {/* Coluna 3: Card de Conteúdo Histórico */}
-              <div className="memoria-timeline-conteudo card">
-                <div className="memoria-card-cabecalho">
-                  <span className="memoria-badge-ano-mobile">{item.ano}</span>
-                  <span className={`tag tag-categoria-${item.categoria.toLowerCase()}`}>
-                    {item.categoria === 'ESPETACULO'
-                      ? '🎭 Espetáculo'
-                      : item.categoria === 'PREMIO'
-                      ? '🏆 Premiação'
-                      : '🎓 Formação'}
-                  </span>
-                  {item.destaque && <span className="tag-destaque-badge">⭐ Destaque</span>}
-                </div>
-
-                <h3 className="memoria-card-titulo">{item.titulo}</h3>
+              <div className={`memoria-timeline-conteudo card ${item.imagemUrl ? 'com-imagem' : ''}`}>
                 {item.imagemUrl && (
-                  <div className="memoria-card-imagem-wrap">
+                  <div className="memoria-card-midia">
                     <img
                       src={getMediaUrl(item.imagemUrl)}
                       alt={item.titulo}
                       className="memoria-card-imagem"
                       loading="lazy"
-                      onError={(e) => { e.target.style.display = 'none'; }}
+                      onError={(e) => {
+                        const card = e.target.closest('.memoria-timeline-conteudo');
+                        if (card) card.classList.remove('com-imagem');
+                        if (e.target.parentElement) e.target.parentElement.style.display = 'none';
+                      }}
                     />
                   </div>
                 )}
-                <p className="memoria-card-desc">{item.descricao}</p>
 
-                {item.local && (
-                  <div className="memoria-card-local">
-                    <span className="icone-local">📍</span>
-                    <span>{item.local}</span>
+                <div className="memoria-card-body">
+                  <div className="memoria-card-cabecalho">
+                    <span className="memoria-badge-ano-mobile">{item.ano}</span>
+                    <span className={`tag tag-categoria-${item.categoria.toLowerCase()}`}>
+                      {item.categoria === 'ESPETACULO'
+                        ? '🎭 Espetáculo'
+                        : item.categoria === 'PREMIO'
+                        ? '🏆 Premiação'
+                        : '🎓 Formação'}
+                    </span>
+                    {item.destaque && <span className="tag-destaque-badge">⭐ Destaque</span>}
                   </div>
-                )}
+
+                  <h3 className="memoria-card-titulo">{item.titulo}</h3>
+                  <p className="memoria-card-desc">{item.descricao}</p>
+
+                  {item.local && (
+                    <div className="memoria-card-rodape">
+                      <div className="memoria-card-local">
+                        <span className="icone-local">📍</span>
+                        <span>{item.local}</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           ))}

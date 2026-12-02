@@ -1799,25 +1799,61 @@
   box-shadow: 0 0 0 4px var(--cor-primaria);
 }
 
-/* Coluna 3: Card de Conteúdo */
+/* Coluna 3: Card de Conteúdo (Modelo Editorial) */
 .memoria-timeline-conteudo {
   background: #FFFFFF;
   border: 1px solid var(--cor-borda);
-  border-radius: var(--raio-lg);
-  padding: var(--espaco-6) var(--espaco-7);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.035);
+  border-radius: var(--raio-xl);
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(15, 28, 27, 0.05);
   transition: transform var(--transicao-rapida), box-shadow var(--transicao-rapida), border-color var(--transicao-rapida);
+}
+
+.memoria-timeline-conteudo.com-imagem {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  align-items: stretch;
 }
 
 .memoria-timeline-conteudo:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(0, 70, 73, 0.09);
+  box-shadow: 0 12px 30px rgba(0, 70, 73, 0.1);
   border-color: var(--cor-primaria-clara);
 }
 
 .item-destaque .memoria-timeline-conteudo {
-  border-left: 4px solid var(--cor-primaria);
-  background: linear-gradient(145deg, #FFFFFF 0%, rgba(13, 189, 173, 0.03) 100%);
+  border-color: rgba(13, 189, 173, 0.45);
+  border-top: 3px solid var(--cor-primaria);
+  box-shadow: 0 10px 28px rgba(0, 112, 115, 0.09);
+}
+
+.memoria-card-midia {
+  position: relative;
+  width: 100%;
+  min-height: 230px;
+  background: #0f1c1b;
+  overflow: hidden;
+}
+
+.memoria-card-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.memoria-timeline-conteudo:hover .memoria-card-imagem {
+  transform: scale(1.04);
+}
+
+.memoria-card-body {
+  padding: var(--espaco-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .memoria-badge-ano-mobile {
@@ -1874,46 +1910,37 @@
 
 .memoria-card-titulo {
   font-family: var(--fonte-titulo);
-  font-size: var(--texto-xl);
+  font-size: 1.45rem;
   font-weight: 700;
+  line-height: 1.25;
   color: var(--cor-texto);
-  margin-bottom: var(--espaco-2);
-}
-
-.memoria-card-imagem-wrap {
-  width: 100%;
   margin-bottom: var(--espaco-3);
-  border-radius: var(--raio-md, 10px);
-  overflow: hidden;
-  border: 1px solid var(--cor-borda);
-}
-
-.memoria-card-imagem {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  display: block;
 }
 
 .memoria-card-desc {
   font-size: var(--texto-sm);
   color: var(--cor-texto-secundario);
-  line-height: 1.6;
+  line-height: 1.65;
   margin-bottom: var(--espaco-4);
+}
+
+.memoria-card-rodape {
+  margin-top: auto;
+  padding-top: var(--espaco-3);
+  border-top: 1px solid rgba(224, 221, 213, 0.7);
 }
 
 .memoria-card-local {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-size: var(--texto-xs);
   font-weight: 600;
   color: var(--cor-primaria-escura);
-  background: rgba(13, 189, 173, 0.08);
-  border: 1px solid rgba(13, 189, 173, 0.22);
-  padding: 6px 14px;
-  border-radius: var(--raio-md);
-  margin-top: var(--espaco-2);
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
 }
 
 /* --- Card de Sede Artística & Pesquisa --- */
@@ -2066,7 +2093,20 @@
   }
 
   .memoria-timeline-conteudo {
-    padding: var(--espaco-5) var(--espaco-4);
+    padding: 0;
+  }
+
+  .memoria-timeline-conteudo.com-imagem {
+    grid-template-columns: 1fr;
+  }
+
+  .memoria-card-midia {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .memoria-card-body {
+    padding: var(--espaco-5);
   }
 
   .memoria-sede {
